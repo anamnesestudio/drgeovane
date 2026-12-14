@@ -288,6 +288,20 @@ html.previa .topo { top: 1.75rem; }
   line-height: 1.55;
   color: var(--cor-texto);
 }
+.hero__chamada {
+  margin: 1.75rem 0 1rem;
+  font-family: var(--fonte-titulo);
+  font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2rem);
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+.hero__apoio {
+  max-width: 36rem;
+  margin: 0 0 2.25rem;
+  font-size: clamp(1rem, .95rem + .2vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--cor-suave);
+}
 .hero__acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
 .hero__local { margin: 1.5rem 0 0; font-size: .95rem; color: var(--cor-suave); }
 .hero__visual { justify-self: center; width: 100%; max-width: 22rem; }
@@ -752,6 +766,7 @@ img[data-foto]:not([hidden]) ~ [data-foto-placeholder] { display: none; }
           <!-- Removido automaticamente no perfil generalista -->
           <p class="hero__especialidade revelar" data-perfil="especialista" data-campo="especialidadeRqe"></p>
           <p class="hero__chamada revelar" data-campo="chamada"></p>
+          <p class="hero__apoio revelar" data-campo="chamadaApoio"></p>
           <div class="hero__acoes revelar">
             <a class="botao botao--whatsapp" data-whatsapp target="_blank" rel="noopener">
               <svg class="icone" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H10l-5 4v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></svg>
@@ -759,7 +774,7 @@ img[data-foto]:not([hidden]) ~ [data-foto-placeholder] { display: none; }
             </a>
             <a class="botao botao--contorno" href="#servicos">Ver atendimentos</a>
           </div>
-          <p class="hero__local revelar" data-campo="atendimento"></p>
+          <p class="hero__local revelar">Atendimento em Açailândia – MA e região.</p>
         </div>
 
         <div class="hero__visual revelar">
@@ -1192,7 +1207,9 @@ window.SITE_CONFIG = {
   localAtendimento: "em domicílio e por teleconsulta",
 
   // Frase curta da abertura (posicionamento). Sóbria, sem superlativos nem promessa de resultado.
-  chamada: "Acompanhamento clínico de pressão, diabetes e saúde do idoso, em casa ou por vídeo.",
+  chamada: "Cuidado médico individualizado para você viver com mais saúde e segurança.",
+  // Texto de apoio abaixo da chamada (opcional).
+  chamadaApoio: "Consultas médicas com avaliação integral da saúde, investigação de sintomas, prevenção de doenças e acompanhamento clínico personalizado. Atendimento presencial em domicílio ou por teleconsulta.",
 
   // Foto do médico (opcional): caminho de um arquivo .webp leve dentro de site/, ex.: "img/foto.webp".
   // Proporção retrato (4:5). Sem foto, a abertura mostra uma ilustração no lugar.
@@ -1478,6 +1495,7 @@ window.SITE_CONFIG.foto = "data:image/webp;base64,UklGRpyEAABXRUJQVlA4WAoAAAAgAA
     especialidadeRqeRodape: especialidadeRqe ? "· " + especialidadeRqe : "",
     atendimento: atendimento,
     chamada: texto(c.chamada),
+    chamadaApoio: texto(c.chamadaApoio),
     tituloLista: texto((c.consulta || {}).tituloLista) || "O que ter em mãos na consulta",
     credenciais: credenciais,
     sobreTitulo: marcadores(sobre.titulo),
